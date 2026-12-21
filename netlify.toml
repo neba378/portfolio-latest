@@ -1,0 +1,5 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SMTP_USER,SMTP_HOST,SMTP_FROM,ADMIN_EMAIL,SMTP_PORT,SMTP_SECURE"

@@ -15,13 +15,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const host = process.env.SMTP_HOST || "smtp.gmail.com";
+    const host = process.env.SMTP_HOST;
     const port = Number(process.env.SMTP_PORT || 587);
     const secure = process.env.SMTP_SECURE === "true" || port === 465;
     const user = process.env.SMTP_USER;
     const pass = process.env.SMTP_PASS || process.env.SMTP_PASSWORD;
 
-    if (!user || !pass) {
+    if (!host || !user || !pass) {
       return NextResponse.json(
         { error: "SMTP credentials are not configured." },
         { status: 500 }
@@ -35,10 +35,7 @@ export async function POST(request: Request) {
       auth: { user, pass },
     });
 
-    const toAddress =
-      process.env.ADMIN_EMAIL ||
-      process.env.EMAIL_FROM ||
-      "nebiyumusbah378@gmail.com";
+    const toAddress = process.env.ADMIN_EMAIL || process.env.EMAIL_FROM || user;
     const fromAddress = process.env.SMTP_FROM || process.env.EMAIL_FROM || user;
 
     await transporter.sendMail({
