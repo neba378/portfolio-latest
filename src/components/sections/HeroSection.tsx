@@ -57,7 +57,7 @@ function TypewriterRole() {
     <div className="font-mono-code text-base sm:text-lg xl:text-xl font-medium min-h-[36px] flex items-center whitespace-nowrap">
       <span className="text-[#27AE60] mr-2 shrink-0">&gt;</span>
       <span className="text-[#B2BECD] mr-2 shrink-0">I am</span>
-      <span className="text-[#F8F8F8]">
+      <span className="text-[#27AE60] font-semibold">
         {TYPING_PHRASES[phraseIdx].slice(0, charCount)}
       </span>
       <span className="inline-block w-[2px] h-5 bg-[#27AE60] ml-1 shrink-0 animate-pulse" />
