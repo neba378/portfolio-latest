@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #191d2b;
+  --bg-secondary: #222837;
+  --accent: #27ae60;
+  --text-primary: #f8f8f8;
+  --text-secondary: #b2becd;
+  --text-muted: #6c7983;
+  --border-subtle: #454e56;
+  --black: #000000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #191d2b;
+  color: #f8f8f8;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Cinematic 3D Horizontal Exhibition (Desktop lg+) */
+@media (min-width: 1024px) {
+  .exhibition-viewport {
+    perspective: 1800px;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .spatial-rail {
+    position: absolute;
+    inset: 0;
+    width: 500vw;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .exhibition-track {
+    display: flex;
+    flex-wrap: nowrap;
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    will-change: transform;
+  }
+
+  .exhibition-panel {
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-rail,
+  .exhibition-track,
+  .exhibition-panel {
+    transition: none !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+.custom-scroll::-webkit-scrollbar,
+.exhibition-panel::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scroll::-webkit-scrollbar-track,
+.exhibition-panel::-webkit-scrollbar-track {
+  background: #191d2b;
+}
+.custom-scroll::-webkit-scrollbar-thumb,
+.exhibition-panel::-webkit-scrollbar-thumb {
+  background: #454e56;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover,
+.exhibition-panel::-webkit-scrollbar-thumb:hover {
+  background: #27ae60;
+}
