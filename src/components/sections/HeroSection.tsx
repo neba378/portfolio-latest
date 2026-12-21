@@ -1,10 +1,69 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Download, MapPin, Briefcase } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { PROFILE } from "@/data/portfolio";
+
+const TYPING_PHRASES = [
+  "a Backend & Distributed Systems Engineer.",
+  "an AI Agents & Applied AI Engineer.",
+  "a Competitive Programmer (900+ Problems).",
+  "a Top-of-Class CS Graduate (CGPA 3.98/4.00).",
+];
+
+function TypewriterRole() {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCharCount(TYPING_PHRASES[0].length);
+      return;
+    }
+
+    const current = TYPING_PHRASES[phraseIdx];
+    let delay = isDeleting ? 32 : 58;
+
+    if (!isDeleting && charCount === current.length) {
+      delay = 1400;
+    } else if (isDeleting && charCount === 0) {
+      delay = 320;
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        if (charCount < current.length) {
+          setCharCount((c) => c + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else {
+        if (charCount > 0) {
+          setCharCount((c) => c - 1);
+        } else {
+          setIsDeleting(false);
+          setPhraseIdx((i) => (i + 1) % TYPING_PHRASES.length);
+        }
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [charCount, isDeleting, phraseIdx]);
+
+  return (
+    <div className="font-mono-code text-sm sm:text-base text-[#F8F8F8] min-h-[28px] flex items-center">
+      <span className="text-[#6C7983] mr-2">&gt;</span>
+      <span className="text-[#B2BECD] mr-1.5">I am</span>
+      <span className="text-[#27AE60] font-semibold">
+        {TYPING_PHRASES[phraseIdx].slice(0, charCount)}
+      </span>
+      <span className="inline-block w-[2px] h-4 bg-[#27AE60] ml-0.5 animate-pulse" />
+    </div>
+  );
+}
 
 export default function HeroSection() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -41,6 +100,8 @@ export default function HeroSection() {
             <br />
             <span className="text-[#27AE60]">{PROFILE.heroHeadlineLine2}</span>
           </h1>
+
+          <TypewriterRole />
 
           <p className="text-base sm:text-lg max-w-xl leading-relaxed text-[#B2BECD]">
             {PROFILE.heroSupporting}
