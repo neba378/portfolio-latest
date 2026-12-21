@@ -54,13 +54,14 @@ function TypewriterRole() {
   }, [charCount, isDeleting, phraseIdx]);
 
   return (
-    <div className="font-mono-code text-sm sm:text-base text-[#F8F8F8] min-h-[28px] flex items-center">
-      <span className="text-[#6C7983] mr-2">&gt;</span>
-      <span className="text-[#B2BECD] mr-1.5">I am</span>
-      <span className="text-[#27AE60] font-semibold">
-        {TYPING_PHRASES[phraseIdx].slice(0, charCount)}
-      </span>
-      <span className="inline-block w-[2px] h-4 bg-[#27AE60] ml-0.5 animate-pulse" />
+    <div className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold leading-tight tracking-tight min-h-[96px] sm:min-h-[116px] flex items-start">
+      <div>
+        <span className="text-[#B2BECD] mr-2.5">I am</span>
+        <span className="text-[#27AE60]">
+          {TYPING_PHRASES[phraseIdx].slice(0, charCount)}
+        </span>
+        <span className="inline-block w-[3px] h-8 sm:h-10 bg-[#27AE60] ml-1 align-middle animate-pulse" />
+      </div>
     </div>
   );
 }
@@ -95,15 +96,13 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-tight text-[#F8F8F8]">
-            {PROFILE.heroHeadlineLine1}
-            <br />
-            <span className="text-[#27AE60]">{PROFILE.heroHeadlineLine2}</span>
+          <h1 className="font-display text-4xl sm:text-5xl xl:text-[54px] font-bold leading-[1.06] tracking-tight text-[#F8F8F8]">
+            Hi, I&apos;m <span className="text-[#27AE60]">{PROFILE.name}.</span>
           </h1>
 
           <TypewriterRole />
 
-          <p className="text-base sm:text-lg max-w-xl leading-relaxed text-[#B2BECD]">
+          <p className="text-sm sm:text-base max-w-xl leading-relaxed text-[#B2BECD]">
             {PROFILE.heroSupporting}
           </p>
 
