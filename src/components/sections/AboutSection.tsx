@@ -1,10 +1,50 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ABOUT_STATS, SKILL_BARS } from "@/data/portfolio";
 
 export default function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [animateBars, setAnimateBars] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    // Trigger animation on IntersectionObserver OR when URL hash/transform enters About
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setAnimateBars(false);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => setAnimateBars(true));
+          });
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+
+    const onHash = () => {
+      if (window.location.hash === "#about") {
+        setAnimateBars(false);
+        setTimeout(() => setAnimateBars(true), 80);
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    // Fallback initial trigger
+    const timer = setTimeout(() => setAnimateBars(true), 400);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", onHash);
+      clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative w-full lg:w-[100vw] min-h-screen lg:h-screen flex-shrink-0 flex items-center justify-center px-6 py-24 lg:py-20 lg:px-14"
     >
@@ -34,8 +74,9 @@ export default function AboutSection() {
             {ABOUT_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="border border-[#454E56] bg-[#222837] p-4 hover:border-[#27AE60] hover:-translate-y-1 transition-all duration-300"
+                className="relative border border-[#454E56] bg-[#222837] p-4 hover:border-[#27AE60] hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
               >
+                <div className="absolute top-0 left-0 w-full h-[2px] bg-[#27AE60] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                 <div className="font-display text-2xl font-bold text-[#27AE60]">
                   {stat.value}
                 </div>
@@ -47,7 +88,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Right: Old-Portfolio-Inspired Animated Skill Progress Bars */}
+        {/* Right: Staggered Animated Skill Progress Bars */}
         <div className="lg:col-span-7 border border-[#454E56] bg-[#222837] p-6 sm:p-7 space-y-5">
           <div className="flex items-center justify-between border-b border-[#454E56] pb-3">
             <h3 className="font-display text-lg font-bold text-[#F8F8F8]">
@@ -59,21 +100,26 @@ export default function AboutSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-            {SKILL_BARS.map((skill) => (
+            {SKILL_BARS.map((skill, idx) => (
               <div key={skill.name} className="space-y-1.5 group">
                 <div className="flex items-center justify-between text-xs font-medium">
                   <span className="text-[#F8F8F8] group-hover:text-[#27AE60] transition-colors">
                     {skill.name}
                   </span>
-                  <span className="font-mono-code text-[#6C7983]">
+                  <span className="font-mono-code text-[#27AE60] tabular-nums">
                     {skill.level}%
                   </span>
                 </div>
-                <div className="h-2 w-full bg-[#191D2B] border border-[#454E56]/60 overflow-hidden">
+                <div className="relative h-2.5 w-full bg-[#191D2B] border border-[#454E56]/70 overflow-hidden">
                   <div
-                    className="h-full bg-[#27AE60] transition-all duration-700 ease-out group-hover:bg-[#41C271]"
-                    style={{ width: `${skill.level}%` }}
-                  />
+                    className="relative h-full bg-[#27AE60] group-hover:bg-[#41C271] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      width: animateBars ? `${skill.level}%` : "0%",
+                      transitionDelay: `${idx * 65}ms`,
+                    }}
+                  >
+                    <span className="absolute right-0 top-0 bottom-0 w-1 bg-[#F8F8F8]/80" />
+                  </div>
                 </div>
               </div>
             ))}

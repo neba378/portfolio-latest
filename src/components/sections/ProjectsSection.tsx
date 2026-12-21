@@ -39,7 +39,7 @@ function VisualProjectCard({
       className="border border-[#454E56] bg-[#222837] overflow-hidden hover:border-[#27AE60] transition-colors cursor-pointer group flex flex-col"
     >
       {/* Visual Image Preview + Old-Portfolio Hover Overlay */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141824]">
+      <div className="relative aspect-[16/9] w-full flex-shrink-0 overflow-hidden bg-[#141824]">
         <img
           src={project.image}
           alt={project.title}
