@@ -2,21 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Code2, Cpu, Database, Layers } from "lucide-react";
-import { ABOUT_STATS, SKILL_BARS } from "@/data/portfolio";
+import { ABOUT_STATS } from "@/data/portfolio";
 
 type SkillTab = "All" | "Backend" | "Frontend" | "Data & AI";
 
-const SKILL_GROUPS: { name: string; level: number; group: Exclude<SkillTab, "All"> }[] = [
-  { name: "TypeScript", level: 92, group: "Frontend" },
-  { name: "Python", level: 92, group: "Backend" },
-  { name: "JavaScript", level: 94, group: "Frontend" },
-  { name: "Next.js / React", level: 90, group: "Frontend" },
-  { name: "Node.js / NestJS", level: 88, group: "Backend" },
-  { name: "FastAPI", level: 88, group: "Backend" },
-  { name: "Go (Gin)", level: 82, group: "Backend" },
-  { name: "PostgreSQL & Redis", level: 88, group: "Data & AI" },
-  { name: "MongoDB", level: 85, group: "Data & AI" },
-  { name: "AI Agents & Docker", level: 86, group: "Data & AI" },
+interface SkillCardItem {
+  name: string;
+  tag: string;
+  detail: string;
+  group: Exclude<SkillTab, "All">;
+}
+
+const SKILL_CARDS: SkillCardItem[] = [
+  { name: "TypeScript", tag: "TS", detail: "Type-safe full-stack", group: "Frontend" },
+  { name: "Next.js / React", tag: "NX", detail: "App Router & SSR UI", group: "Frontend" },
+  { name: "JavaScript", tag: "JS", detail: "ESNext & async web", group: "Frontend" },
+  { name: "Python", tag: "PY", detail: "APIs, AI & automation", group: "Backend" },
+  { name: "Node.js / NestJS", tag: "ND", detail: "Event-driven services", group: "Backend" },
+  { name: "FastAPI", tag: "FA", detail: "High-speed Python APIs", group: "Backend" },
+  { name: "Go (Gin)", tag: "GO", detail: "Clean Architecture APIs", group: "Backend" },
+  { name: "PostgreSQL & Redis", tag: "PG", detail: "SQL, indexing & caching", group: "Data & AI" },
+  { name: "MongoDB", tag: "MG", detail: "Document data models", group: "Data & AI" },
+  { name: "AI Agents & Docker", tag: "AI", detail: "LLMs, RAG & containers", group: "Data & AI" },
 ];
 
 const TABS: { label: SkillTab; icon: typeof Layers }[] = [
@@ -29,13 +36,13 @@ const TABS: { label: SkillTab; icon: typeof Layers }[] = [
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState<SkillTab>("All");
-  const [animateBars, setAnimateBars] = useState(false);
+  const [entered, setEntered] = useState(false);
 
-  const replayBars = () => {
-    setAnimateBars(false);
+  const replayEntrance = () => {
+    setEntered(false);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        setAnimateBars(true);
+        setEntered(true);
       });
     });
   };
@@ -48,9 +55,9 @@ export default function AboutSection() {
       (entries) => {
         const entry = entries[0];
         if (entry?.isIntersecting) {
-          replayBars();
+          replayEntrance();
         } else {
-          setAnimateBars(false);
+          setEntered(false);
         }
       },
       { threshold: 0.35 }
@@ -58,7 +65,7 @@ export default function AboutSection() {
     observer.observe(el);
 
     const onHash = () => {
-      if (window.location.hash === "#about") replayBars();
+      if (window.location.hash === "#about") replayEntrance();
     };
     window.addEventListener("hashchange", onHash);
 
@@ -70,17 +77,13 @@ export default function AboutSection() {
 
   const handleTabChange = (tab: SkillTab) => {
     setActiveTab(tab);
-    replayBars();
+    replayEntrance();
   };
 
   const visibleSkills =
     activeTab === "All"
-      ? SKILL_BARS.map((s) => ({
-          ...s,
-          group:
-            SKILL_GROUPS.find((g) => g.name === s.name)?.group ?? "Backend",
-        }))
-      : SKILL_GROUPS.filter((s) => s.group === activeTab);
+      ? SKILL_CARDS
+      : SKILL_CARDS.filter((s) => s.group === activeTab);
 
   return (
     <section
@@ -116,7 +119,7 @@ export default function AboutSection() {
                 key={stat.label}
                 style={{ transitionDelay: `${idx * 70}ms` }}
                 className={`relative border border-[#454E56] bg-[#222837] p-4 hover:border-[#27AE60] hover:-translate-y-1 transition-all duration-500 group overflow-hidden ${
-                  animateBars ? "opacity-100 translate-y-0" : "opacity-60 translate-y-2"
+                  entered ? "opacity-100 translate-y-0" : "opacity-60 translate-y-2"
                 }`}
               >
                 <div className="absolute top-0 left-0 w-full h-[2px] bg-[#27AE60] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -131,7 +134,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Right: Interactive Tabbed & Animated Skill Matrix */}
+        {/* Right: Redesigned Animated Stack Cards (No Percentages) */}
         <div className="lg:col-span-7 border border-[#454E56] bg-[#222837] p-6 sm:p-7 space-y-5 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#27AE60]" />
 
@@ -162,30 +165,26 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {visibleSkills.map((skill, idx) => (
               <div
                 key={`${activeTab}-${skill.name}`}
-                className="space-y-1.5 p-2.5 border border-transparent hover:border-[#454E56] hover:bg-[#191D2B]/60 transition-all duration-300 group"
+                style={{ transitionDelay: `${idx * 45}ms` }}
+                className={`relative border border-[#454E56] bg-[#191D2B] p-3.5 flex items-center gap-3.5 hover:border-[#27AE60] hover:-translate-y-0.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group ${
+                  entered
+                    ? "opacity-100 translate-y-0 scale-100"
+                    : "opacity-0 translate-y-3 scale-95"
+                }`}
               >
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-[#F8F8F8] group-hover:text-[#27AE60] transition-colors">
-                    {skill.name}
-                  </span>
-                  <span className="font-mono-code text-[#27AE60] tabular-nums">
-                    {animateBars ? `${skill.level}%` : "0%"}
-                  </span>
+                <div className="w-10 h-10 flex-shrink-0 border border-[#454E56] bg-[#222837] font-mono-code text-xs font-bold text-[#27AE60] flex items-center justify-center group-hover:bg-[#27AE60] group-hover:text-[#000000] group-hover:border-[#27AE60] transition-colors">
+                  {skill.tag}
                 </div>
-
-                <div className="relative h-2.5 w-full bg-[#191D2B] border border-[#454E56]/70 overflow-hidden">
-                  <div
-                    className="relative h-full bg-[#27AE60] group-hover:bg-[#41C271] transition-all duration-900 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{
-                      width: animateBars ? `${skill.level}%` : "0%",
-                      transitionDelay: `${idx * 60}ms`,
-                    }}
-                  >
-                    <span className="absolute right-0 top-0 bottom-0 w-1 bg-[#F8F8F8]" />
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-bold text-[#F8F8F8] group-hover:text-[#27AE60] transition-colors truncate">
+                    {skill.name}
+                  </div>
+                  <div className="font-mono-code text-[11px] text-[#6C7983] truncate">
+                    {skill.detail}
                   </div>
                 </div>
               </div>

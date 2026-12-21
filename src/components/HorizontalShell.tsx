@@ -37,6 +37,7 @@ export default function HorizontalShell({
   const targetPosRef = useRef<number>(0);
   const currentPosRef = useRef<number>(0);
   const scrollProgressRef = useRef<number>(0);
+  const anchorIndexRef = useRef<number>(0);
   const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const edgeCooldownRef = useRef<number>(0);
   const touchStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -53,6 +54,7 @@ export default function HorizontalShell({
     if (typeof window !== "undefined" && window.innerWidth >= 1024) {
       if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
       targetPosRef.current = clamped;
+      anchorIndexRef.current = clamped;
       const track = trackRef.current;
       if (track) {
         const panel = track.children[clamped] as HTMLElement | undefined;
@@ -137,9 +139,10 @@ export default function HorizontalShell({
     const scheduleSnap = () => {
       if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
       settleTimerRef.current = setTimeout(() => {
-        const nearest = Math.round(targetPosRef.current);
-        targetPosRef.current = Math.max(0, Math.min(maxIndex, nearest));
-      }, 320);
+        const nearest = Math.max(0, Math.min(maxIndex, Math.round(targetPosRef.current)));
+        targetPosRef.current = nearest;
+        anchorIndexRef.current = nearest;
+      }, 280);
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -194,11 +197,13 @@ export default function HorizontalShell({
       const rawDelta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const pixelDelta = e.deltaMode === 1 ? rawDelta * 24 : rawDelta;
-      // Weighted, natural scroll speed with per-event cap so trackpad flicks feel realistic
-      const step = Math.max(-0.32, Math.min(0.32, pixelDelta * 0.00055));
+      // Weighted scroll speed, hard-clamped to at most 1 section from the current anchor
+      const step = Math.max(-0.28, Math.min(0.28, pixelDelta * 0.00055));
+      const minAllowed = Math.max(0, anchorIndexRef.current - 1);
+      const maxAllowed = Math.min(maxIndex, anchorIndexRef.current + 1);
       targetPosRef.current = Math.max(
-        0,
-        Math.min(maxIndex, targetPosRef.current + step)
+        minAllowed,
+        Math.min(maxAllowed, targetPosRef.current + step)
       );
       scheduleSnap();
     };
