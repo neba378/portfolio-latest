@@ -80,7 +80,7 @@ export default function HorizontalShell({
         const target = targetPosRef.current;
         const curr = currentPosRef.current;
         const diff = target - curr;
-        const next = Math.abs(diff) < 0.0004 ? target : curr + diff * 0.1;
+        const next = Math.abs(diff) < 0.0003 ? target : curr + diff * 0.075;
         currentPosRef.current = next;
 
         // Sync 3D WebGL scene progress (0..1)
@@ -139,7 +139,7 @@ export default function HorizontalShell({
       settleTimerRef.current = setTimeout(() => {
         const nearest = Math.round(targetPosRef.current);
         targetPosRef.current = Math.max(0, Math.min(maxIndex, nearest));
-      }, 240);
+      }, 320);
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -193,8 +193,9 @@ export default function HorizontalShell({
 
       const rawDelta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      // Scale wheel delta smoothly into continuous 0..4 section space
-      const step = rawDelta * 0.0016;
+      const pixelDelta = e.deltaMode === 1 ? rawDelta * 24 : rawDelta;
+      // Weighted, natural scroll speed with per-event cap so trackpad flicks feel realistic
+      const step = Math.max(-0.32, Math.min(0.32, pixelDelta * 0.00055));
       targetPosRef.current = Math.max(
         0,
         Math.min(maxIndex, targetPosRef.current + step)
