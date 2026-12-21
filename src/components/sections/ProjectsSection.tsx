@@ -143,7 +143,7 @@ export default function ProjectsSection() {
       id="projects"
       className="relative w-full lg:w-[100vw] min-h-screen lg:h-screen flex-shrink-0 flex flex-col justify-center px-6 py-24 lg:py-20 lg:px-14"
     >
-      <div className="max-w-6xl w-full mx-auto flex flex-col gap-5 lg:max-h-[78vh]">
+      <div className="max-w-6xl w-full mx-auto flex flex-col gap-5 lg:h-[78vh]">
         {/* Header + Filter Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#454E56] pb-3.5">
           <div>
@@ -173,7 +173,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Clean 3-Column Visual Image Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:overflow-y-auto custom-scroll pr-1 pb-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-max gap-5 flex-1 min-h-0 lg:overflow-y-auto custom-scroll pr-2 pb-8">
           {items.map((project) => (
             <VisualProjectCard
               key={project.id}

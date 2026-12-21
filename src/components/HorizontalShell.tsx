@@ -153,19 +153,22 @@ export default function HorizontalShell({
           | undefined;
         if (activePanel) {
           const target = e.target as HTMLElement | null;
-          const innerScroll = target?.closest(".custom-scroll") as
-            | HTMLElement
-            | null;
-          if (innerScroll) {
+          const insideInner = target?.closest(".custom-scroll") as HTMLElement | null;
+          const innerScroll =
+            insideInner ||
+            (activePanel.querySelector(".custom-scroll") as HTMLElement | null);
+          if (innerScroll && innerScroll.scrollHeight > innerScroll.clientHeight + 4) {
             const innerDown =
               innerScroll.scrollTop + innerScroll.clientHeight <
               innerScroll.scrollHeight - 4;
             const innerUp = innerScroll.scrollTop > 4;
             if (e.deltaY > 0 && innerDown) {
+              if (!insideInner) innerScroll.scrollTop += e.deltaY;
               edgeCooldownRef.current = Date.now() + 650;
               return;
             }
             if (e.deltaY < 0 && innerUp) {
+              if (!insideInner) innerScroll.scrollTop += e.deltaY;
               edgeCooldownRef.current = Date.now() + 650;
               return;
             }
