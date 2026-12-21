@@ -7,10 +7,10 @@ import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { PROFILE } from "@/data/portfolio";
 
 const TYPING_PHRASES = [
+  "a Software Engineer",
   "a Backend Engineer",
-  "an AI Systems Engineer",
-  "a Competitive Programmer",
-  "a 3.98 CGPA CS Graduate",
+  "an AI Engineer",
+  "a Problem Solver",
 ];
 
 function TypewriterRole() {
