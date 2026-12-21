@@ -35,7 +35,7 @@ export const PROFILE = {
   heroHeadlineLine1: "Building intelligent software.",
   heroHeadlineLine2: "Engineering meaningful impact.",
   heroSupporting:
-    "I build scalable software systems and AI-powered products, transforming complex problems into practical solutions.",
+    "Building scalable software systems and AI-powered products.",
   location: "Addis Ababa, Ethiopia",
   availability: "Available for opportunities",
   availabilityDetail: "Open to remote opportunities and selected collaborations",

@@ -7,10 +7,10 @@ import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { PROFILE } from "@/data/portfolio";
 
 const TYPING_PHRASES = [
-  "a Backend & Distributed Systems Engineer.",
-  "an AI Agents & Applied AI Engineer.",
-  "a Competitive Programmer (900+ Problems).",
-  "a Top-of-Class CS Graduate (CGPA 3.98/4.00).",
+  "a Backend & Distributed Systems Engineer",
+  "an AI Agents & LLM Systems Engineer",
+  "a Competitive Programmer (900+ Solved)",
+  "a CS Graduate (3.98 / 4.00 CGPA)",
 ];
 
 function TypewriterRole() {
@@ -54,14 +54,13 @@ function TypewriterRole() {
   }, [charCount, isDeleting, phraseIdx]);
 
   return (
-    <div className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold leading-tight tracking-tight min-h-[96px] sm:min-h-[116px] flex items-start">
-      <div>
-        <span className="text-[#B2BECD] mr-2.5">I am</span>
-        <span className="text-[#27AE60]">
-          {TYPING_PHRASES[phraseIdx].slice(0, charCount)}
-        </span>
-        <span className="inline-block w-[3px] h-8 sm:h-10 bg-[#27AE60] ml-1 align-middle animate-pulse" />
-      </div>
+    <div className="font-mono-code text-lg sm:text-xl xl:text-2xl font-medium min-h-[36px] flex items-center">
+      <span className="text-[#27AE60] mr-2.5">&gt;</span>
+      <span className="text-[#B2BECD] mr-2">I am</span>
+      <span className="text-[#F8F8F8]">
+        {TYPING_PHRASES[phraseIdx].slice(0, charCount)}
+      </span>
+      <span className="inline-block w-[2px] h-5 sm:h-6 bg-[#27AE60] ml-1 animate-pulse" />
     </div>
   );
 }
