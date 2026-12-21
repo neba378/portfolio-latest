@@ -1,16 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  ExternalLink,
-  X,
-  ArrowUpRight,
-  Activity,
-  Terminal,
-  Layers,
-  MapPin,
-  BookOpen,
-} from "lucide-react";
+import { ExternalLink, X, ArrowUpRight, Eye } from "lucide-react";
 import { GithubIcon } from "@/components/BrandIcons";
 import {
   ARCHIVE_PROJECTS,
@@ -18,129 +9,117 @@ import {
   ProjectItem,
 } from "@/data/portfolio";
 
-function ProjectPreviewGraphic({ variant }: { variant: ProjectItem["layoutVariant"] }) {
-  if (variant === "hakimhub") {
-    return (
-      <div className="border border-[#454E56] bg-[#191D2B] p-4 space-y-3">
-        <div className="flex items-center justify-between border-b border-[#454E56] pb-2">
-          <div className="flex items-center gap-2">
-            <Activity size={14} className="text-[#27AE60]" />
-            <span className="font-mono-code text-[11px] text-[#F8F8F8]">
-              HAKIMHUB // CLINICAL PORTAL
-            </span>
-          </div>
-          <span className="font-mono-code text-[10px] text-[#27AE60] border border-[#27AE60] px-1.5 py-0.5">
-            AI ENABLED
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2 text-[11px] font-mono-code">
-          <div className="border border-[#454E56] bg-[#222837] p-2.5">
-            <div className="text-[#6C7983]">DISCOVERY</div>
-            <div className="text-[#F8F8F8] font-semibold mt-1">Hospitals &amp; MDs</div>
-          </div>
-          <div className="border border-[#454E56] bg-[#222837] p-2.5">
-            <div className="text-[#6C7983]">BOOKING</div>
-            <div className="text-[#F8F8F8] font-semibold mt-1">Appointments</div>
-          </div>
-          <div className="border border-[#454E56] bg-[#222837] p-2.5">
-            <div className="text-[#6C7983]">RECORDS</div>
-            <div className="text-[#27AE60] font-semibold mt-1">Real-time Sync</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+const TABS = ["Featured", "Archive", "All"] as const;
 
-  if (variant === "patchpilot") {
-    return (
-      <div className="border border-[#27AE60]/60 bg-[#000000] p-4 font-mono-code text-[11px] space-y-1.5">
-        <div className="flex items-center justify-between border-b border-[#454E56] pb-1.5">
-          <span className="text-[#27AE60] flex items-center gap-1.5">
-            <Terminal size={13} />
-            PATCHPILOT // AI ON-CALL SRE
-          </span>
-          <span className="text-[10px] text-[#B2BECD]">DRAFT PR</span>
-        </div>
-        <div className="text-[#B2BECD]">&gt; webhook: sentry_error_ingested</div>
-        <div className="text-[#6C7983]">&gt; sandbox: mutation_tests_passed</div>
-        <div className="text-[#27AE60]">&gt; github: verified_draft_pr_opened</div>
-      </div>
-    );
-  }
+function VisualProjectCard({
+  project,
+  onSelect,
+}: {
+  project: ProjectItem;
+  onSelect: (p: ProjectItem) => void;
+}) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  if (variant === "jobhunter") {
-    return (
-      <div className="border border-[#454E56] bg-[#000000] p-4 font-mono-code text-[11px] space-y-1.5">
-        <div className="flex items-center gap-2 text-[#27AE60] border-b border-[#454E56] pb-1.5">
-          <Terminal size={13} />
-          <span>ai-job-hunter // pipeline</span>
-        </div>
-        <div className="text-[#B2BECD]">&gt; ingest: global_feeds --filter=preferences</div>
-        <div className="text-[#6C7983]">&gt; rank: llm_matcher --score &gt;= 0.85</div>
-        <div className="text-[#27AE60]">&gt; dispatch: telegram_bot --alerts=live</div>
-      </div>
-    );
-  }
-
-  if (variant === "ims") {
-    return (
-      <div className="border border-[#454E56] bg-[#191D2B] p-3.5 space-y-2 text-[11px] font-mono-code">
-        <div className="flex items-center justify-between text-[#B2BECD]">
-          <span className="flex items-center gap-1.5">
-            <Layers size={13} className="text-[#27AE60]" />
-            ADMIN WORKFLOWS
-          </span>
-          <span className="text-[#6C7983]">RBAC</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="border border-[#454E56] bg-[#222837] px-2 py-1.5 text-[#F8F8F8]">
-            Users
-          </div>
-          <div className="border border-[#454E56] bg-[#222837] px-2 py-1.5 text-[#F8F8F8]">
-            Cohorts
-          </div>
-          <div className="border border-[#454E56] bg-[#222837] px-2 py-1.5 text-[#27AE60]">
-            Microservices
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "taxitera") {
-    return (
-      <div className="border border-[#454E56] bg-[#191D2B] p-3.5 space-y-2 text-[11px] font-mono-code">
-        <div className="flex items-center justify-between text-[#B2BECD]">
-          <span className="flex items-center gap-1.5">
-            <MapPin size={13} className="text-[#27AE60]" />
-            ADDIS ABABA TRANSIT MAP
-          </span>
-          <span className="text-[#27AE60]">PWA</span>
-        </div>
-        <div className="border border-[#454E56] bg-[#222837] px-3 py-2 text-[#B2BECD]">
-          Terminal → Route Lookup → Minibus Corridors
-        </div>
-      </div>
-    );
-  }
+  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    setTilt({ x: rx, y: ry });
+  };
 
   return (
-    <div className="border border-[#454E56] bg-[#191D2B] p-3.5 space-y-2 text-[11px] font-mono-code">
-      <div className="flex items-center justify-between text-[#B2BECD]">
-        <span className="flex items-center gap-1.5">
-          <BookOpen size={13} className="text-[#27AE60]" />
-          GRADE 9 PILOT // EDTECH
-        </span>
-        <span className="text-[#6C7983]">WEB + FLUTTER</span>
+    <article
+      onClick={() => onSelect(project)}
+      onMouseMove={handleMove}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      style={{
+        transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+        transition: "transform 0.2s ease-out",
+      }}
+      className="border border-[#454E56] bg-[#222837] overflow-hidden hover:border-[#27AE60] transition-colors cursor-pointer group flex flex-col"
+    >
+      {/* Visual Image Preview + Old-Portfolio Hover Overlay */}
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141824]">
+        <img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+
+        {/* Hover Reveal Overlay */}
+        <div className="absolute inset-0 bg-[#27AE60]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 p-4">
+          <span className="font-display text-lg font-bold text-[#000000] text-center">
+            {project.title}
+          </span>
+          <div
+            className="flex items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                title="GitHub Repository"
+                className="w-10 h-10 rounded-full bg-[#191D2B] text-[#F8F8F8] flex items-center justify-center hover:scale-110 transition-transform"
+              >
+                <GithubIcon size={17} />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                title="Live Deployment"
+                className="w-10 h-10 rounded-full bg-[#191D2B] text-[#27AE60] flex items-center justify-center hover:scale-110 transition-transform"
+              >
+                <Eye size={17} />
+              </a>
+            )}
+            <button
+              onClick={() => onSelect(project)}
+              title="View Architecture Details"
+              className="w-10 h-10 rounded-full bg-[#191D2B] text-[#F8F8F8] flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+            >
+              <ArrowUpRight size={17} />
+            </button>
+          </div>
+        </div>
       </div>
-      <div className="border border-[#454E56] bg-[#222837] px-3 py-2 text-[#B2BECD]">
-        Low-bandwidth delivery · Student learning flows
+
+      {/* Compact Footer (Clean & Scannable) */}
+      <div className="p-4 flex flex-col justify-between gap-2.5 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-display text-base font-bold text-[#F8F8F8] truncate">
+            {project.title}
+          </h3>
+          <span className="font-mono-code text-[11px] text-[#27AE60] flex-shrink-0">
+            {project.num}
+          </span>
+        </div>
+
+        <p className="text-xs text-[#B2BECD] line-clamp-2 leading-relaxed">
+          {project.description}
+        </p>
+
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.tech.slice(0, 3).map((t) => (
+            <span
+              key={t}
+              className="font-mono-code text-[10px] px-2 py-0.5 border border-[#454E56] bg-[#191D2B] text-[#B2BECD]"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export default function ProjectsSection() {
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Featured");
   const [selected, setSelected] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
@@ -152,216 +131,56 @@ export default function ProjectsSection() {
     return () => window.removeEventListener("keydown", onKey);
   }, [selected]);
 
+  const items =
+    tab === "Featured"
+      ? FEATURED_PROJECTS
+      : tab === "Archive"
+      ? ARCHIVE_PROJECTS
+      : [...FEATURED_PROJECTS, ...ARCHIVE_PROJECTS];
+
   return (
     <section
       id="projects"
       className="relative w-full lg:w-[100vw] min-h-screen lg:h-screen flex-shrink-0 flex flex-col justify-center px-6 py-24 lg:py-20 lg:px-14"
     >
-      <div className="max-w-6xl w-full mx-auto space-y-6 lg:max-h-[78vh] lg:overflow-y-auto custom-scroll pr-2">
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#454E56] pb-4">
+      <div className="max-w-6xl w-full mx-auto flex flex-col gap-5 lg:max-h-[78vh]">
+        {/* Header + Filter Tabs */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#454E56] pb-3.5">
           <div>
             <p className="font-mono-code text-xs uppercase tracking-[0.22em] text-[#27AE60] mb-1">
               03 — Selected Work
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F8F8F8]">
-              Engineered Products &amp; Systems
+              My <span className="text-[#27AE60]">Portfolio</span>
             </h2>
           </div>
-          <span className="font-mono-code text-xs text-[#6C7983]">
-            CLICK ANY PROJECT FOR ARCHITECTURE DETAILS
-          </span>
-        </div>
 
-        {/* 01 & 02 Flagship Editorial Pair */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {FEATURED_PROJECTS.slice(0, 2).map((project) => (
-            <article
-              key={project.id}
-              onClick={() => setSelected(project)}
-              className="border border-[#454E56] bg-[#222837] p-6 flex flex-col justify-between gap-5 hover:border-[#27AE60] transition-colors cursor-pointer group"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono-code text-xs text-[#27AE60]">
-                    PROJECT {project.num} // {project.category.toUpperCase()}
-                  </span>
-                  <ArrowUpRight
-                    size={16}
-                    className="text-[#6C7983] group-hover:text-[#27AE60] transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <h3 className="font-display text-2xl font-bold text-[#F8F8F8]">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-[#B2BECD] mt-1.5 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                <ProjectPreviewGraphic variant={project.layoutVariant} />
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#454E56]">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="font-mono-code text-[11px] px-2 py-0.5 border border-[#454E56] bg-[#191D2B] text-[#B2BECD]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1.5 font-mono-code text-xs text-[#27AE60] hover:underline"
-                  >
-                    <span>Live</span>
-                    <ExternalLink size={12} />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* 03 - 06 Featured Systems Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {FEATURED_PROJECTS.slice(2).map((project) => (
-            <article
-              key={project.id}
-              onClick={() => setSelected(project)}
-              className="border border-[#454E56] bg-[#222837] p-5 flex flex-col justify-between gap-4 hover:border-[#27AE60] transition-colors cursor-pointer group"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono-code text-[11px] text-[#27AE60]">
-                    {project.num} — {project.category}
-                  </span>
-                  <div
-                    className="flex items-center gap-2"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${project.title} GitHub`}
-                        className="text-[#B2BECD] hover:text-[#F8F8F8]"
-                      >
-                        <GithubIcon size={14} />
-                      </a>
-                    )}
-                    <ArrowUpRight
-                      size={15}
-                      className="text-[#6C7983] group-hover:text-[#27AE60]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="font-display text-xl font-bold text-[#F8F8F8]">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs text-[#B2BECD] mt-1 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                <ProjectPreviewGraphic variant={project.layoutVariant} />
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="font-mono-code text-[11px] px-2 py-0.5 border border-[#454E56] bg-[#191D2B] text-[#B2BECD]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Secondary Project Archive */}
-        <div className="border border-[#454E56] bg-[#222837] p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#454E56] pb-2.5">
-            <h3 className="font-display text-base font-bold text-[#F8F8F8]">
-              Project Archive
-            </h3>
-            <span className="font-mono-code text-[11px] text-[#6C7983]">
-              ADDITIONAL SYSTEMS &amp; REPOSITORIES
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {ARCHIVE_PROJECTS.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setSelected(item)}
-                className="border border-[#454E56] bg-[#191D2B] p-3.5 flex flex-col justify-between gap-2.5 hover:border-[#27AE60] transition-colors cursor-pointer"
+          <div className="flex items-center gap-1.5 border border-[#454E56] bg-[#222837] p-1 self-start sm:self-auto">
+            {TABS.map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className="px-3.5 py-1.5 text-xs font-mono-code font-semibold transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: tab === t ? "#27AE60" : "transparent",
+                  color: tab === t ? "#000000" : "#B2BECD",
+                }}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm font-bold text-[#F8F8F8]">
-                      {item.title}
-                    </span>
-                    <div
-                      className="flex items-center gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {item.githubUrl && (
-                        <a
-                          href={item.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${item.title} GitHub`}
-                          className="text-[#B2BECD] hover:text-[#F8F8F8]"
-                        >
-                          <GithubIcon size={13} />
-                        </a>
-                      )}
-                      {item.liveUrl && (
-                        <a
-                          href={item.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${item.title} Live`}
-                          className="text-[#27AE60] hover:text-[#41C271]"
-                        >
-                          <ExternalLink size={13} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  <p className="text-xs text-[#B2BECD] mt-1 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-1">
-                  {item.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="font-mono-code text-[10px] text-[#6C7983]"
-                    >
-                      [{t}]
-                    </span>
-                  ))}
-                </div>
-              </div>
+                {t}
+              </button>
             ))}
           </div>
+        </div>
+
+        {/* Clean 3-Column Visual Image Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:overflow-y-auto custom-scroll pr-1 pb-2">
+          {items.map((project) => (
+            <VisualProjectCard
+              key={project.id}
+              project={project}
+              onSelect={setSelected}
+            />
+          ))}
         </div>
       </div>
 
@@ -376,9 +195,9 @@ export default function ProjectsSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="border border-[#454E56] bg-[#222837] max-w-xl w-full p-6 sm:p-8 space-y-5"
+            className="border border-[#454E56] bg-[#222837] max-w-xl w-full p-6 sm:p-7 space-y-5"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#454E56] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#454E56] pb-3.5">
               <div>
                 <span className="font-mono-code text-xs text-[#27AE60]">
                   PROJECT {selected.num} — {selected.category.toUpperCase()}
@@ -399,26 +218,17 @@ export default function ProjectsSection() {
               </button>
             </div>
 
+            <div className="aspect-[16/9] w-full overflow-hidden border border-[#454E56] bg-[#141824]">
+              <img
+                src={selected.image}
+                alt={selected.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
             <p className="text-sm leading-relaxed text-[#B2BECD]">
               {selected.description}
             </p>
-
-            <div className="space-y-2">
-              <div className="font-mono-code text-[11px] uppercase tracking-wider text-[#6C7983]">
-                Key Capabilities
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#F8F8F8]">
-                {selected.highlights.map((h) => (
-                  <li
-                    key={h}
-                    className="border border-[#454E56] bg-[#191D2B] px-3 py-2 flex items-center gap-2"
-                  >
-                    <span className="h-1.5 w-1.5 bg-[#27AE60] flex-shrink-0" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
             <div className="flex flex-wrap gap-2">
               {selected.tech.map((t) => (

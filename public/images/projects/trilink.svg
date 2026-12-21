@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#141824"/>
+  <rect x="24" y="24" width="592" height="312" rx="8" fill="#1E2436" stroke="#454E56"/>
+  <text x="48" y="58" fill="#27AE60" font-family="monospace" font-size="14" font-weight="bold">TRILINK // EDTECH PLATFORM (WEB + FLUTTER)</text>
+  <rect x="44" y="84" width="320" height="224" rx="6" fill="#191D2B" stroke="#454E56"/>
+  <text x="64" y="120" fill="#F8F8F8" font-family="sans-serif" font-size="20" font-weight="bold">Grade 9 Pilot</text>
+  <text x="64" y="150" fill="#B2BECD" font-family="sans-serif" font-size="13">Low-bandwidth optimized lessons</text>
+  <rect x="64" y="176" width="276" height="12" rx="6" fill="#222837"/>
+  <rect x="64" y="176" width="210" height="12" rx="6" fill="#27AE60"/>
+  <text x="64" y="224" fill="#27AE60" font-family="monospace" font-size="12">NESTJS + POSTGRESQL + SOCKET.IO</text>
+  <rect x="394" y="84" width="202" height="224" rx="14" fill="#191D2B" stroke="#27AE60" stroke-width="2"/>
+  <text x="434" y="124" fill="#F8F8F8" font-family="monospace" font-size="13" font-weight="bold">FLUTTER APP</text>
+  <rect x="420" y="148" width="150" height="44" rx="4" fill="#222837"/>
+  <text x="442" y="175" fill="#27AE60" font-family="monospace" font-size="12">Live Proctoring</text>
+  <rect x="420" y="206" width="150" height="44" rx="4" fill="#222837"/>
+  <text x="442" y="233" fill="#B2BECD" font-family="monospace" font-size="12">Offline Sync</text>
+</svg>

@@ -9,6 +9,7 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  image: string;
   layoutVariant: "hakimhub" | "patchpilot" | "jobhunter" | "ims" | "taxitera" | "trilink" | "archive";
 }
 
@@ -56,6 +57,19 @@ export const ABOUT_STATS = [
   { value: "900+", label: "Coding Problems Solved" },
   { value: "3.98 / 4.0", label: "BSc CSE CGPA (ASTU)" },
   { value: "4 Years", label: "Engineering Experience" },
+];
+
+export const SKILL_BARS = [
+  { name: "TypeScript", level: 92 },
+  { name: "Python", level: 92 },
+  { name: "JavaScript", level: 94 },
+  { name: "Next.js / React", level: 90 },
+  { name: "Node.js / NestJS", level: 88 },
+  { name: "FastAPI", level: 88 },
+  { name: "Go (Gin)", level: 82 },
+  { name: "PostgreSQL & Redis", level: 88 },
+  { name: "MongoDB", level: 85 },
+  { name: "AI Agents & Docker", level: 86 },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -110,6 +124,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Docker"],
     liveUrl: "https://hakimhub.app",
     featured: true,
+    image: "/images/projects/hakimhub.svg",
     layoutVariant: "hakimhub",
   },
   {
@@ -128,6 +143,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     tech: ["TypeScript", "Python", "FastAPI", "Gemini API", "GitHub API"],
     githubUrl: "https://github.com/neba378/PatchPilot",
     featured: true,
+    image: "/images/projects/patchpilot.svg",
     layoutVariant: "patchpilot",
   },
   {
@@ -146,6 +162,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     tech: ["TypeScript", "Node.js", "Playwright", "Telegraf", "Docker"],
     githubUrl: "https://github.com/neba378/ai-job-hunter",
     featured: true,
+    image: "/images/projects/jobhunter.svg",
     layoutVariant: "jobhunter",
   },
   {
@@ -163,6 +180,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Spring Boot"],
     featured: true,
+    image: "/images/projects/ims.svg",
     layoutVariant: "ims",
   },
   {
@@ -179,6 +197,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     tech: ["PWA", "TypeScript", "React", "Maps & Routing"],
     featured: true,
+    image: "/images/projects/taxitera.svg",
     layoutVariant: "taxitera",
   },
   {
@@ -195,6 +214,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     tech: ["NestJS", "TypeScript", "PostgreSQL", "Flutter", "Socket.io"],
     featured: true,
+    image: "/images/projects/trilink.svg",
     layoutVariant: "trilink",
   },
 ];
@@ -212,6 +232,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/neba378/blog-site",
     liveUrl: "https://blog-site-1-8vn9.onrender.com/",
     featured: false,
+    image: "/images/projects/blog.png",
     layoutVariant: "archive",
   },
   {
@@ -225,6 +246,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     tech: ["TypeScript", "React"],
     githubUrl: "https://github.com/neba378/hotel-and-restaurant-booking",
     featured: false,
+    image: "/images/projects/hotel.jpg",
     layoutVariant: "archive",
   },
   {
@@ -239,6 +261,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/neba378/youtube-clone",
     liveUrl: "https://youtube-clone-neba.netlify.app/",
     featured: false,
+    image: "/images/projects/youtube.png",
     layoutVariant: "archive",
   },
   {
@@ -253,6 +276,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/neba378/ChatApp",
     liveUrl: "https://neba378.github.io/ChatApp/",
     featured: false,
+    image: "/images/projects/chat.webp",
     layoutVariant: "archive",
   },
   {
@@ -266,6 +290,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     tech: ["Go", "Gin", "MongoDB"],
     githubUrl: "https://github.com/neba378/Task-management",
     featured: false,
+    image: "/images/projects/gotask.svg",
     layoutVariant: "archive",
   },
   {
@@ -280,6 +305,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/neba378/Titanic-chat-bot",
     liveUrl: "https://titanic-chat-bot.vercel.app",
     featured: false,
+    image: "/images/projects/titanic.svg",
     layoutVariant: "archive",
   },
 ];

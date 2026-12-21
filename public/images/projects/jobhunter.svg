@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#141824"/>
+  <rect x="24" y="24" width="592" height="312" rx="8" fill="#1E2436" stroke="#454E56"/>
+  <text x="48" y="60" fill="#27AE60" font-family="monospace" font-size="15" font-weight="bold">AI JOB HUNTER // TELEGRAM AGENT</text>
+  <rect x="44" y="84" width="260" height="224" rx="6" fill="#191D2B" stroke="#454E56"/>
+  <text x="64" y="116" fill="#F8F8F8" font-family="sans-serif" font-size="16" font-weight="bold">Scraped Feeds</text>
+  <rect x="64" y="136" width="220" height="34" rx="4" fill="#222837" stroke="#454E56"/>
+  <text x="76" y="158" fill="#B2BECD" font-family="monospace" font-size="12">Backend Engineer (Go)</text>
+  <rect x="64" y="182" width="220" height="34" rx="4" fill="#222837" stroke="#27AE60"/>
+  <text x="76" y="204" fill="#27AE60" font-family="monospace" font-size="12">AI Systems (96% Match)</text>
+  <rect x="64" y="228" width="220" height="34" rx="4" fill="#222837" stroke="#454E56"/>
+  <text x="76" y="250" fill="#B2BECD" font-family="monospace" font-size="12">Full-Stack Next.js</text>
+  <rect x="330" y="84" width="266" height="224" rx="6" fill="#191D2B" stroke="#27AE60"/>
+  <text x="350" y="118" fill="#27AE60" font-family="monospace" font-size="13">TELEGRAM DISPATCH</text>
+  <text x="350" y="158" fill="#F8F8F8" font-family="sans-serif" font-size="28" font-weight="bold">~80% Faster</text>
+  <text x="350" y="188" fill="#B2BECD" font-family="sans-serif" font-size="13">Automated filtering &amp; alerts</text>
+  <rect x="350" y="226" width="220" height="38" rx="4" fill="#27AE60"/>
+  <text x="378" y="250" fill="#000" font-family="monospace" font-size="12" font-weight="bold">PLAYWRIGHT + DOCKER</text>
+</svg>
