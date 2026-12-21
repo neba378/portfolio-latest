@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Code2, Cpu, Database, Layers } from "lucide-react";
+import { SkillIcon } from "@/components/SkillIcons";
 import { ABOUT_STATS } from "@/data/portfolio";
 
 type SkillTab = "All" | "Backend" | "Frontend" | "Data & AI";
@@ -176,8 +177,8 @@ export default function AboutSection() {
                     : "opacity-0 translate-y-3 scale-95"
                 }`}
               >
-                <div className="w-10 h-10 flex-shrink-0 border border-[#454E56] bg-[#222837] font-mono-code text-xs font-bold text-[#27AE60] flex items-center justify-center group-hover:bg-[#27AE60] group-hover:text-[#000000] group-hover:border-[#27AE60] transition-colors">
-                  {skill.tag}
+                <div className="w-10 h-10 flex-shrink-0 border border-[#454E56] bg-[#222837] text-[#27AE60] flex items-center justify-center group-hover:bg-[#27AE60] group-hover:text-[#000000] group-hover:border-[#27AE60] transition-colors">
+                  <SkillIcon id={skill.tag} />
                 </div>
                 <div className="min-w-0">
                   <div className="font-display text-sm font-bold text-[#F8F8F8] group-hover:text-[#27AE60] transition-colors truncate">

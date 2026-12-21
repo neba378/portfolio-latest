@@ -124,7 +124,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Docker"],
     liveUrl: "https://hakimhub.app",
     featured: true,
-    image: "/images/projects/hakimhub.svg",
+    image: "/images/projects/hakimhub-real.jpg",
     layoutVariant: "hakimhub",
   },
   {
@@ -143,7 +143,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     tech: ["TypeScript", "Python", "FastAPI", "Gemini API", "GitHub API"],
     githubUrl: "https://github.com/neba378/PatchPilot",
     featured: true,
-    image: "/images/projects/patchpilot.svg",
+    image: "/images/projects/patchpilot-real.jpg",
     layoutVariant: "patchpilot",
   },
   {
@@ -162,7 +162,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     tech: ["TypeScript", "Node.js", "Playwright", "Telegraf", "Docker"],
     githubUrl: "https://github.com/neba378/ai-job-hunter",
     featured: true,
-    image: "/images/projects/jobhunter.svg",
+    image: "/images/projects/jobhunter-real.jpg",
     layoutVariant: "jobhunter",
   },
   {
@@ -180,7 +180,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Spring Boot"],
     featured: true,
-    image: "/images/projects/ims.svg",
+    image: "/images/projects/ims-real.jpg",
     layoutVariant: "ims",
   },
   {
@@ -197,7 +197,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     tech: ["PWA", "TypeScript", "React", "Maps & Routing"],
     featured: true,
-    image: "/images/projects/taxitera.svg",
+    image: "/images/projects/taxitera-real.jpg",
     layoutVariant: "taxitera",
   },
   {
@@ -214,7 +214,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     tech: ["NestJS", "TypeScript", "PostgreSQL", "Flutter", "Socket.io"],
     featured: true,
-    image: "/images/projects/trilink.svg",
+    image: "/images/projects/trilink-real.jpg",
     layoutVariant: "trilink",
   },
 ];
@@ -290,7 +290,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     tech: ["Go", "Gin", "MongoDB"],
     githubUrl: "https://github.com/neba378/Task-management",
     featured: false,
-    image: "/images/projects/gotask.svg",
+    image: "/images/projects/gotask-real.jpg",
     layoutVariant: "archive",
   },
   {
@@ -305,7 +305,7 @@ export const ARCHIVE_PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/neba378/Titanic-chat-bot",
     liveUrl: "https://titanic-chat-bot.vercel.app",
     featured: false,
-    image: "/images/projects/titanic.svg",
+    image: "/images/projects/titanic-real.jpg",
     layoutVariant: "archive",
   },
 ];
