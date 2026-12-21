@@ -43,16 +43,22 @@ function VisualProjectCard({
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
-        {/* Hover Reveal Overlay */}
-        <div className="absolute inset-0 bg-[#27AE60]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 p-4">
-          <span className="font-display text-lg font-bold text-[#000000] text-center">
-            {project.title}
-          </span>
+        {/* Sleek Dark Architectural Hover Scrim + Bottom Action Bar */}
+        <div className="absolute inset-0 bg-[#191D2B]/75 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-between p-4">
+          <div className="flex items-center justify-between translate-y-[-6px] group-hover:translate-y-0 transition-transform duration-300">
+            <span className="font-mono-code text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#191D2B]/90 border border-[#27AE60] text-[#27AE60]">
+              {project.category}
+            </span>
+            <span className="font-mono-code text-[11px] text-[#F8F8F8]">
+              {project.num}
+            </span>
+          </div>
+
           <div
-            className="flex items-center gap-3"
+            className="flex items-center gap-2 translate-y-3 group-hover:translate-y-0 transition-transform duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             {project.githubUrl && (
@@ -61,9 +67,10 @@ function VisualProjectCard({
                 target="_blank"
                 rel="noreferrer"
                 title="GitHub Repository"
-                className="w-10 h-10 rounded-full bg-[#191D2B] text-[#F8F8F8] flex items-center justify-center hover:scale-110 transition-transform"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#454E56] bg-[#191D2B] text-[#F8F8F8] text-xs font-mono-code hover:border-[#27AE60] hover:text-[#27AE60] transition-colors"
               >
-                <GithubIcon size={17} />
+                <GithubIcon size={13} />
+                <span>Code</span>
               </a>
             )}
             {project.liveUrl && (
@@ -72,17 +79,19 @@ function VisualProjectCard({
                 target="_blank"
                 rel="noreferrer"
                 title="Live Deployment"
-                className="w-10 h-10 rounded-full bg-[#191D2B] text-[#27AE60] flex items-center justify-center hover:scale-110 transition-transform"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#27AE60] text-[#000000] text-xs font-mono-code font-semibold hover:bg-[#41C271] transition-colors"
               >
-                <Eye size={17} />
+                <Eye size={13} />
+                <span>Live</span>
               </a>
             )}
             <button
               onClick={() => onSelect(project)}
               title="View Architecture Details"
-              className="w-10 h-10 rounded-full bg-[#191D2B] text-[#F8F8F8] flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1 px-3 py-1.5 border border-[#454E56] bg-[#222837] text-[#F8F8F8] text-xs font-mono-code hover:border-[#27AE60] transition-colors cursor-pointer"
             >
-              <ArrowUpRight size={17} />
+              <span>Details</span>
+              <ArrowUpRight size={13} className="text-[#27AE60]" />
             </button>
           </div>
         </div>
